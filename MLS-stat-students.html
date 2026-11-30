@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stat MLS Tournament - Conditional Probability Assignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        #app-container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .match-header {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .cards-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+        .vs-badge {
+            font-size: 20px;
+            font-weight: bold;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 15px;
+            border-radius: 50%;
+        }
+        .player-card {
+            background: white;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 35px 20px;
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.2s ease-in-out;
+        }
+        .player-card:hover {
+            transform: translateY(-5px);
+            border-color: #16a34a;
+            box-shadow: 0 8px 15px rgba(22, 163, 74, 0.15);
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border: 3px solid #e2e8f0;
+            overflow: hidden;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .player-name {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #1e293b;
+        }
+        #results {
+            width: 100%;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: none;
+        }
+        
+        /* Final Bracket Styles */
+        .final-bracket {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        .final-round {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            min-width: 185px;
+        }
+        .final-match {
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 6px;
+            margin: 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            font-size: 14px;
+            overflow: hidden;
+        }
+        .final-match-player {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .final-match-player:last-child {
+            border-bottom: none;
+        }
+        .final-match-player.winner {
+            background-color: #dcfce7;
+            font-weight: bold;
+            color: #14532d;
+        }
+        .bracket-logo {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .final-match.champion {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 2px solid #f59e0b;
+            background: #fef3c7;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 15px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .result-item {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #16a34a;
+        }
+        .champion-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #b45309;
+        }
+        .champion-banner img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        button.reset {
+            margin-top: 30px;
+            padding: 12px 24px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button.reset:hover {
+            background-color: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Stat MLS Tournament</h1>
+<div class="subtitle">Select the winner of each match to advance them to the next round</div>
+
+<div id="app-container">
+    <div id="match-view">
+        <div class="match-header" id="match-title">Round of 16 - Match 1</div>
+        <div class="cards-container">
+            <div class="player-card" onclick="selectWinner(1)">
+                <div class="avatar" id="avatar-1"></div>
+                <div class="player-name" id="name-1">Team 1</div>
+            </div>
+            
+            <div class="vs-badge">VS</div>
+            
+            <div class="player-card" onclick="selectWinner(2)">
+                <div class="avatar" id="avatar-2"></div>
+                <div class="player-name" id="name-2">Team 2</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="results">
+        <div class="champion-banner" id="champion-banner">🏆 Champion: TBD</div>
+        
+        <h2>Completed Bracket</h2>
+        <div class="final-bracket" id="final-bracket-container"></div>
+
+        <h2>Match Probabilities</h2>
+        <div class="results-grid" id="results-grid"></div>
+        <div style="text-align: center;">
+            <button class="reset" onclick="resetTournament()">Start Over</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initial 16 MLS teams in bracket order
+    const initialTeams = [
+        "FC Cincinnati", "Columbus Crew",
+        "Seattle Sounders", "Real Salt Lake",
+        "Chicago Fire", "FC Dallas",
+        "LAFC", "DC United",
+        "New England Revolution", "Inter Miami",
+        "Charlotte FC", "Minnesota United",
+        "NYCFC", "Vancouver Whitecaps",
+        "Philadelphia Union", "Nashville SC"
+    ];
+
+    // Official MLS Team Logos
+    const teamImages = {
+        "FC Cincinnati": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/wtbE1XYYT52e2DHjn3UG6Q_500x500.png",
+        "Columbus Crew": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/IBLXsZ5cwR0GOtUheJm2Cw_500x500.png",
+        "Seattle Sounders": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/k6m3hoy4Rn3KRrMYSYDjog_500x500.png",
+        "Real Salt Lake": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Vkw9peVBvSjpAwm34IEPow_500x500.png",
+        "Chicago Fire": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/z65fxQbwalhsprYOEJRvbA_500x500.png",
+        "FC Dallas": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/ekNsM-egYmx73FJ8f9TIWQ_500x500.png",
+        "LAFC": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/waD0z1CWx6_r4UT_hgb7nA_500x500.png",
+        "DC United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/nL0o5hn9yWP2wrpyz1chDA_500x500.png",
+        "New England Revolution": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/-5F5q0ezuXvIsP_0HbQ8jw_500x500.png",
+        "Inter Miami": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/qbqMtgzKCYVxZMzcB4iQqQ_500x500.png",
+        "Charlotte FC": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/ZFRkw7UEJ5vEN59tbyqLrw_500x500.png",
+        "Minnesota United": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/FDXqFqXPR6tPlAxBC5mkZw_500x500.png",
+        "NYCFC": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/6ao_1uM2DdTG2DCmUe6UMQ_500x500.png",
+        "Vancouver Whitecaps": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Om0WUVY1bBvpR-E0fjBA7Q_500x500.png",
+        "Philadelphia Union": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/HBsIFmhG6_2l_1hqhLIB8A_500x500.png",
+        "Nashville SC": "https://ssl.gstatic.com/onebox/media/sports/logos/optimized/lGl7IVkIXcnY2XcAH77yeg_500x500.png"
+    };
+
+    // MLS Matchup Win Probabilities (Row = Winner, Column = Opponent)
+    const csvData = `FC Cincinnati,Columbus Crew,Seattle Sounders,Real Salt Lake,Chicago Fire,FC Dallas,LAFC,DC United,New England Revolution,Inter Miami,Charlotte FC,Minnesota United,NYCFC,Vancouver Whitecaps,Philadelphia Union,Nashville SC
+FC Cincinnati,X,36.8,52.1,50.3,49.0,43.1,54.1,70.5,49.3,46.2,47.6,48.6,54.5,45.2,45.5,37.8
+Columbus Crew,63.2,X,65.1,63.5,62.2,56.5,66.9,80.4,62.5,59.6,60.9,61.9,67.2,58.5,58.9,51.0
+Seattle Sounders,47.9,34.9,X,48.3,46.9,41.1,52.1,68.7,47.2,44.2,45.5,46.6,52.4,43.1,43.5,35.9
+Real Salt Lake,49.7,36.5,51.7,X,48.6,42.8,53.8,70.2,49.0,45.9,47.2,48.3,54.1,44.8,45.2,37.5
+Chicago Fire,51.0,37.8,53.1,51.4,X,44.2,55.2,71.3,50.3,47.2,48.6,49.7,55.5,46.2,46.6,38.8
+FC Dallas,56.9,43.5,58.9,57.2,55.8,X,60.9,75.9,56.2,53.1,54.5,55.5,61.2,52.1,52.4,44.5
+LAFC,45.9,33.1,47.9,46.2,44.8,39.1,X,66.9,45.2,42.1,43.5,44.5,50.3,41.1,41.5,34.0
+DC United,29.5,19.6,31.3,29.8,28.7,24.1,33.1,X,28.9,26.5,27.5,28.4,33.4,25.7,25.9,20.3
+New England Revolution,50.7,37.5,52.8,51.0,49.7,43.8,54.8,71.1,X,46.9,48.3,49.3,55.2,45.9,46.2,38.5
+Inter Miami,53.8,40.4,55.8,54.1,52.8,46.9,57.9,73.5,53.1,X,51.4,52.4,58.2,49.0,49.3,41.5
+Charlotte FC,52.4,39.1,54.5,52.8,51.4,45.5,56.5,72.5,51.7,48.6,X,51.0,56.9,47.6,47.9,40.1
+Minnesota United,51.4,38.1,53.4,51.7,50.3,44.5,55.5,71.6,50.7,47.6,49.0,X,55.8,46.6,46.9,39.1
+NYCFC,45.5,32.8,47.6,45.9,44.5,38.8,49.7,66.6,44.8,41.8,43.1,44.2,X,40.8,41.1,33.7
+Vancouver Whitecaps,54.8,41.5,56.9,55.2,53.8,47.9,58.9,74.3,54.1,51.0,52.4,53.4,59.2,X,50.3,42.5
+Philadelphia Union,54.5,41.1,56.5,54.8,53.4,47.6,58.5,74.1,53.8,50.7,52.1,53.1,58.9,49.7,X,42.1
+Nashville SC,62.2,49.0,64.1,62.5,61.2,55.5,66.0,79.7,61.5,58.5,59.9,60.9,66.3,57.5,57.9,X`;
+
+    const probsMatrix = {};
+    const lines = csvData.split('\n');
+    const headers = lines[0].trim().split(',');
+
+    for(let i=1; i<lines.length; i++) {
+        const cols = lines[i].trim().split(',');
+        const winner = cols[0];
+        probsMatrix[winner] = {};
+        for(let j=1; j<cols.length; j++) {
+            const loser = headers[j-1];
+            probsMatrix[winner][loser] = cols[j] === 'X' ? null : parseFloat(cols[j]);
+        }
+    }
+
+    let rounds = [];
+    let currentRoundIndex = 0;
+    let currentMatchIndex = 0;
+    let matchHistory = [];
+    const roundNames = ["Round of 16", "Quarterfinals", "Semifinals", "Final", "Champion"];
+
+    function initTournament() {
+        rounds = [
+            [...initialTeams], 
+            [], // QF
+            [], // SF
+            [], // Final
+            []  // Champion
+        ];
+        currentRoundIndex = 0;
+        currentMatchIndex = 0;
+        matchHistory = [];
+        
+        document.getElementById('match-view').style.display = 'block';
+        document.getElementById('results').style.display = 'none';
+        
+        loadCurrentMatch();
+    }
+
+    function getInitials(name) {
+        const words = name.split(' ');
+        if (words.length === 1) return name.substring(0, 2).toUpperCase();
+        return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    function setupAvatar(elementId, teamName) {
+        const el = document.getElementById(elementId);
+        const imgUrl = teamImages[teamName];
+        
+        if (imgUrl && imgUrl.trim() !== "") {
+            el.innerHTML = `<img src="${imgUrl}" alt="${teamName}" onerror="this.parentElement.innerHTML='${getInitials(teamName)}'">`;
+        } else {
+            el.innerHTML = getInitials(teamName);
+        }
+    }
+
+    function loadCurrentMatch() {
+        const currentRoundTeams = rounds[currentRoundIndex];
+        const t1 = currentRoundTeams[currentMatchIndex * 2];
+        const t2 = currentRoundTeams[currentMatchIndex * 2 + 1];
+
+        document.getElementById('match-title').innerText = `${roundNames[currentRoundIndex]} - Match ${currentMatchIndex + 1}`;
+        
+        document.getElementById('name-1').innerText = t1;
+        document.getElementById('name-2').innerText = t2;
+        
+        setupAvatar('avatar-1', t1);
+        setupAvatar('avatar-2', t2);
+    }
+
+    function selectWinner(teamNum) {
+        const currentRoundTeams = rounds[currentRoundIndex];
+        const t1 = currentRoundTeams[currentMatchIndex * 2];
+        const t2 = currentRoundTeams[currentMatchIndex * 2 + 1];
+        
+        const winner = teamNum === 1 ? t1 : t2;
+        const loser = teamNum === 1 ? t2 : t1;
+        const prob = probsMatrix[winner][loser];
+
+        matchHistory.push({
+            round: roundNames[currentRoundIndex],
+            winner: winner,
+            loser: loser,
+            prob: prob
+        });
+
+        rounds[currentRoundIndex + 1].push(winner);
+
+        currentMatchIndex++;
+        if (currentMatchIndex * 2 >= currentRoundTeams.length) {
+            currentRoundIndex++;
+            currentMatchIndex = 0;
+        }
+
+        if (currentRoundIndex >= 4) {
+            showResults();
+        } else {
+            loadCurrentMatch();
+        }
+    }
+
+    function renderFinalBracket() {
+        const container = document.getElementById('final-bracket-container');
+        let html = '';
+
+        for (let r = 0; r < rounds.length; r++) {
+            html += `<div class="final-round">`;
+            html += `<div style="text-align:center; font-weight:bold; font-size:12px; margin-bottom:10px; color:#555;">${roundNames[r]}</div>`;
+
+            if (r < 4) {
+                for (let i = 0; i < rounds[r].length; i += 2) {
+                    const t1 = rounds[r][i];
+                    const t2 = rounds[r][i+1];
+                    const matchWinner = rounds[r+1] ? rounds[r+1][i/2] : null;
+
+                    html += `<div class="final-match">`;
+                    html += `<div class="final-match-player ${matchWinner === t1 ? 'winner' : ''}">
+                                <img src="${teamImages[t1]}" class="bracket-logo" onerror="this.style.display='none'">
+                                <span>${t1}</span>
+                             </div>`;
+                    html += `<div class="final-match-player ${matchWinner === t2 ? 'winner' : ''}">
+                                <img src="${teamImages[t2]}" class="bracket-logo" onerror="this.style.display='none'">
+                                <span>${t2}</span>
+                             </div>`;
+                    html += `</div>`;
+                }
+            } else {
+                const champ = rounds[r][0];
+                html += `<div class="final-match champion">
+                            <span>🏆</span>
+                            <img src="${teamImages[champ]}" class="bracket-logo" onerror="this.style.display='none'">
+                            <span>${champ}</span>
+                         </div>`;
+            }
+            html += `</div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    function showResults() {
+        document.getElementById('match-view').style.display = 'none';
+        const resultsDiv = document.getElementById('results');
+        const grid = document.getElementById('results-grid');
+        
+        const champion = rounds[4][0];
+        document.getElementById('champion-banner').innerHTML = `
+            <span>🏆 Champion:</span>
+            <img src="${teamImages[champion]}" onerror="this.style.display='none'">
+            <span>${champion}</span>
+        `;
+        
+        renderFinalBracket();
+        
+        let html = '';
+        matchHistory.forEach(match => {
+            html += `<div class='result-item'>
+                        <div style="font-size: 12px; color: #64748b; text-transform: uppercase;">${match.round}</div>
+                        <strong>${match.winner}</strong> def. ${match.loser}<br>
+                        <em style="color: #16a34a; font-weight: bold; margin-top: 5px; display: block;">Probability: ${match.prob}%</em>
+                     </div>`;
+        });
+        
+        grid.innerHTML = html;
+        resultsDiv.style.display = 'block';
+    }
+
+    function resetTournament() {
+        initTournament();
+    }
+
+    initTournament();
+</script>
+</body>
+</html>
