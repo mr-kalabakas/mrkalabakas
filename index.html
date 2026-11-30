@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics &amp; Probability Projects</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #222;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+        header p {
+            color: #555;
+            font-size: 1.05rem;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #2e7d32;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #2e7d32;
+            background: #e8f5e9;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+        .card h2 {
+            font-size: 1.25rem;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 16px;
+        }
+        .launch {
+            font-weight: 600;
+            color: #2e7d32;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Conditional Probability Projects</h1>
+            <p>Select a tournament below to build your bracket and collect your matchup probabilities.</p>
+        </header>
+
+        <main class="project-grid">
+            <!-- Project 1: NWSL -->
+            <a class="card" href="NWSL-stat-tourney-applet-students.html">
+                <div>
+                    <span class="tag">NWSL Soccer</span>
+                    <h2>Stat NWSL Tournament</h2>
+                    <p>Pick match winners round-by-round to reveal your completed bracket and probabilities.</p>
+                </div>
+                <span class="launch">Open Applet &rarr;</span>
+            </a>
+
+            <!-- Project 2: MLS -->
+            <a class="card" href="MLS-stat-students.html">
+                <div>
+                    <span class="tag">MLS Soccer</span>
+                    <h2>Stat NWSL Tournament</h2>
+                    <p>Pick match winners round-by-round to reveal your completed bracket and probabilities.</p>
+                </div>
+                <span class="launch">Open Applet &rarr;</span>
+            </a>            
+        </main>
+    </div>
+</body>
+</html>
